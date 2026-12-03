@@ -1,0 +1,8 @@
+# Solo se publica el sitio; la bóveda, cotización y archivos fuente quedan locales
+Bóveda RD/
+LOGOS/
+*.pdf
+*.ai
+CLAUDE.md
+.DS_Store
+.claude/
