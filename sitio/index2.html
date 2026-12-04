@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDG Ingeniería · Servicios integrales para el hogar y las comunidades</title>
+<meta name="description" content="Hidráulica, electricidad, mantención de bombas y piscinas, energía solar y atención de emergencias por inundación para hogares y condominios. Garantía mínima de 3 meses.">
+<meta name="theme-color" content="#043030">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icono.png">
+<meta property="og:title" content="BDG Ingeniería">
+<meta property="og:description" content="Servicios integrales para el hogar y las comunidades. Conocimiento técnico, materiales de alta calidad y garantía.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<style>
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(assets/fonts/lato-700.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Lato';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(assets/fonts/lato-900.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(assets/fonts/source-sans-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style>
+:root{
+  --verde:#043030; --verde-2:#0a4444; --verde-3:#12595a;
+  --amarillo:#E8E04D; --amarillo-2:#d6cd2f;
+  --papel:#f6f5ef; --blanco:#fff; --tinta:#0d2323; --gris:#5b6b6b; --linea:#dcdfd6;
+  --r:14px; --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;font-size:106.25%}
+body{font-family:'Source Sans 3',system-ui,sans-serif;color:var(--tinta);background:var(--blanco);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+a{color:inherit}
+.wrap{width:min(var(--max),100% - 2.5rem);margin-inline:auto}
+:focus-visible{outline:3px solid var(--amarillo);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;z-index:100;background:var(--amarillo);color:var(--verde);padding:.6rem 1rem;border-radius:8px}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:.55rem;font:700 1.02rem/1 'Source Sans 3',system-ui,sans-serif;text-decoration:none;padding:1rem 1.5rem;border-radius:999px;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,color .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-amarillo{background:var(--amarillo);color:var(--verde)}
+.btn-amarillo:hover{background:#f1ea6b}
+.btn-verde{background:var(--verde);color:#fff}
+.btn-verde:hover{background:var(--verde-2)}
+.btn-sos-grande{background:#fff;color:var(--verde);border-color:#fff}
+.btn-sos-grande:hover{background:var(--amarillo);border-color:var(--amarillo)}
+.btn-sos-grande .dot{background:#d62d20;box-shadow:0 0 0 0 rgba(214,45,32,.6);animation:pulso-r 2s infinite}
+@keyframes pulso-r{70%{box-shadow:0 0 0 9px rgba(214,45,32,0)}100%{box-shadow:0 0 0 0 rgba(214,45,32,0)}}
+.btn-borde{border-color:rgba(255,255,255,.45);color:#fff}
+.btn-borde:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.brand img{height:44px;width:auto}
+nav.menu{display:flex;align-items:center;gap:1.7rem}
+nav.menu a{font-weight:600;font-size:.88rem;text-decoration:none;color:var(--verde);letter-spacing:.02em;position:relative}
+nav.menu a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:0;background:var(--amarillo);transition:width .2s}
+nav.menu a:not(.btn):hover::after{width:100%}
+.btn-sos{background:var(--verde);color:#fff!important;padding:.7rem 1.1rem;font-size:.82rem}
+.btn-sos:hover{background:var(--verde-2)}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--amarillo);box-shadow:0 0 0 0 rgba(232,224,77,.7);animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 9px rgba(232,224,77,0)}100%{box-shadow:0 0 0 0 rgba(232,224,77,0)}}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--verde)}
+.burger span{display:block;width:24px;height:2.5px;background:currentColor;margin:5px auto;border-radius:2px;transition:.2s}
+
+/* hero */
+.hero{background:var(--verde);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+   linear-gradient(115deg,transparent 0 62%,rgba(232,224,77,.14) 62% 70%,transparent 70% 76%,rgba(232,224,77,.14) 76% 84%,transparent 84% 90%,rgba(232,224,77,.14) 90% 98%,transparent 98%),
+   radial-gradient(900px 500px at 85% 110%,var(--verde-3),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center;padding:6rem 0 5.5rem}
+.etiqueta{display:inline-flex;align-items:center;gap:.6rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amarillo)}
+.etiqueta::before{content:"";width:34px;height:3px;background:var(--amarillo)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.9rem);line-height:1.08;font-weight:800;margin:1.2rem 0 1.4rem;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--amarillo)}
+.hero p.lead{font-size:1.15rem;max-width:34em;color:#d5e3e1}
+.acciones{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+.hero-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:1.8rem;backdrop-filter:blur(4px)}
+.hero-card h2{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amarillo);margin-bottom:1rem}
+.hero-card ul{list-style:none;display:grid;gap:1rem}
+.hero-card li{display:flex;gap:.9rem;align-items:flex-start;font-weight:600;font-size:.98rem}
+.hero-card li small{display:block;font-weight:400;color:#bcd0cd;font-size:.85rem}
+.ico{flex:none;width:38px;height:38px;border-radius:10px;background:var(--amarillo);color:var(--verde);display:grid;place-items:center}
+.ico svg{width:20px;height:20px}
+
+/* secciones */
+section{padding:6rem 0}
+.cab{max-width:46rem;margin-bottom:3.2rem}
+.cab .etiqueta{color:var(--verde-3)}
+.cab .etiqueta::before{background:var(--amarillo-2)}
+.cab h2{font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;font-weight:800;letter-spacing:-.015em;color:var(--verde);margin:.9rem 0 1rem}
+.cab p{color:var(--gris);font-size:1.05rem}
+
+/* confianza */
+.confianza{padding:0;background:var(--papel);border-bottom:1px solid var(--linea)}
+.confianza .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.conf{padding:2rem 1.5rem;border-left:1px solid var(--linea);display:flex;gap:1rem;align-items:flex-start}
+.conf:first-child{border-left:0;padding-left:0}
+.conf .ico{background:var(--verde);color:var(--amarillo)}
+.conf strong{display:block;font-size:.95rem;color:var(--verde);line-height:1.3}
+.conf span{font-size:.85rem;color:var(--gris);line-height:1.45;display:block;margin-top:.25rem}
+
+/* servicios */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+.cat{grid-column:span 2;border:1px solid var(--linea);border-radius:var(--r);padding:1.9rem;background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+.cat:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(4,48,48,.45);border-color:var(--verde)}
+.cat::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;background:var(--amarillo);opacity:.18;transform:rotate(45deg)}
+.cat .ico{background:var(--verde);color:var(--amarillo);margin-bottom:1.2rem;width:46px;height:46px;border-radius:12px}
+.cat h3{font-size:1.2rem;color:var(--verde);font-weight:700;margin-bottom:.9rem;line-height:1.25}
+.cat ul{list-style:none;display:grid;gap:.45rem}
+.cat li{font-size:.92rem;color:#35504f;padding-left:1.1rem;position:relative}
+.cat li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--amarillo-2);transform:rotate(45deg)}
+.cat.ancha{grid-column:span 3}
+.cat.destaca{background:var(--verde);border-color:var(--verde)}
+.cat.destaca h3{color:#fff}.cat.destaca li{color:#cfe0de}
+.cat.destaca .ico{background:var(--amarillo);color:var(--verde)}
+
+/* servicios (filas) */
+.lista-srv{border-top:1px solid var(--linea)}
+.srv{display:grid;grid-template-columns:1.05fr .9fr 1.1fr auto;gap:2.5rem;align-items:center;padding:2.2rem 0;border-bottom:1px solid var(--linea)}
+.srv-t{display:flex;align-items:center;gap:1.2rem}
+.ico-c{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--amarillo-2);color:var(--verde);display:grid;place-items:center;transition:background .2s}
+.ico-c svg{width:26px;height:26px}
+.srv h3{font-size:1.3rem;line-height:1.25;color:var(--verde);font-weight:700}
+.srv-d{color:var(--gris);font-size:.98rem}
+.srv-l{list-style:none;display:grid;gap:.5rem}
+.srv-l li{font-size:.95rem;color:var(--tinta);padding-left:1.5rem;position:relative}
+.srv-l li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:2.5px;background:var(--amarillo-2)}
+.srv-a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--verde);transition:background .2s,transform .2s}
+.srv-a svg{width:24px;height:24px}
+.srv:hover .ico-c{background:var(--amarillo)}
+.srv-a:hover{background:var(--amarillo);transform:translateX(4px)}
+@media (max-width:980px){.srv{grid-template-columns:1fr 1fr;gap:1.2rem 2rem}.srv-t{grid-column:1/-1}.srv-a{display:none}}
+@media (max-width:720px){.srv{grid-template-columns:1fr}.srv h3{font-size:1.15rem}}
+/* servicios (cajas iguales) */
+.lista-srv{border-top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.lista-srv .srv{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;padding:1.4rem 1.4rem 4rem;border:1px solid var(--linea);border-radius:16px;background:#fff;position:relative;transition:transform .2s,box-shadow .2s,border-color .2s}
+.lista-srv .srv:hover{transform:translateY(-3px);box-shadow:0 16px 32px -22px rgba(4,48,48,.5);border-color:var(--verde)}
+.lista-srv .srv-t{flex-direction:column;align-items:flex-start;gap:.9rem}
+.lista-srv .ico-c{width:46px;height:46px}
+.lista-srv .ico-c svg{width:22px;height:22px}
+.lista-srv .srv h3{font-size:1.05rem;line-height:1.25}
+.lista-srv .srv-d{font-size:.88rem;line-height:1.5}
+.lista-srv .srv-l{gap:.35rem}
+.lista-srv .srv-l li{font-size:.85rem;line-height:1.4;padding-left:1.2rem}
+.lista-srv .srv-l li::before{width:9px;top:.65em}
+.lista-srv .srv-a{display:grid;position:absolute;left:1.4rem;bottom:1.2rem;width:40px;height:40px;background:var(--papel)}
+@media (max-width:1060px){.lista-srv{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.lista-srv{grid-template-columns:1fr}}
+/* administradores */
+.admins{background:var(--papel);border-top:1px solid var(--linea)}
+.grid-a{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.adm{background:#fff;border:1px solid var(--linea);border-top:4px solid var(--amarillo);border-radius:var(--r);padding:1.6rem}
+.adm h3{color:var(--verde);font-size:1.05rem;margin-bottom:.5rem;line-height:1.3}
+.adm p{color:var(--gris);font-size:.92rem}
+@media (max-width:980px){.grid-a{grid-template-columns:1fr 1fr}}
+@media (max-width:720px){.grid-a{grid-template-columns:1fr}}
+/* emergencia */
+.emergencia{background:var(--amarillo);color:var(--verde);padding:4.5rem 0;position:relative;overflow:hidden}
+.emergencia::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 34px,rgba(4,48,48,.06) 34px 68px)}
+.emergencia .wrap{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
+.emergencia h2{font-size:clamp(1.8rem,3.6vw,2.7rem);font-weight:800;line-height:1.12;letter-spacing:-.015em;margin:.8rem 0 1rem}
+.emergencia .etiqueta{color:var(--verde)}.emergencia .etiqueta::before{background:var(--verde)}
+.emergencia p{font-size:1.05rem;max-width:36em}
+.emergencia .lista{display:grid;gap:.7rem;margin:1.3rem 0 0;list-style:none}
+.emergencia .lista li{font-weight:600;display:flex;gap:.7rem;align-items:center}
+.emergencia .lista li::before{content:"";flex:none;width:10px;height:10px;background:var(--verde);transform:rotate(45deg)}
+.emergencia .caja{background:var(--verde);color:#fff;border-radius:20px;padding:2rem;text-align:center}
+.emergencia .caja p{color:#cfe0de;margin:0 auto 1.4rem;font-size:.95rem}
+.emergencia .caja strong{display:block;font-size:1.4rem;margin-bottom:.4rem}
+
+/* proyectos */
+.proyectos{background:var(--papel)}
+.grid-p{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.proy{background:#fff;border-radius:var(--r);overflow:hidden;border:1px solid var(--linea);display:grid;grid-template-columns:150px 1fr}
+.proy .num{background:var(--verde);color:var(--amarillo);display:grid;place-items:center;font-size:3.2rem;font-weight:800;position:relative;overflow:hidden}
+.proy .num::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 16px,rgba(232,224,77,.09) 16px 32px)}
+.proy .num span{position:relative}
+.proy .txt{padding:1.6rem 1.7rem}
+.proy small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde-3);margin-bottom:.4rem}
+.proy h3{font-size:1.1rem;color:var(--verde);line-height:1.3;margin-bottom:.5rem}
+.proy p{font-size:.92rem;color:var(--gris)}
+.nota{margin-top:1.6rem;font-size:.9rem;color:var(--gris)}
+
+/* por qué */
+.porque .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.porque .cab{margin:0}
+.puntos{display:grid;gap:1.6rem}
+.punto{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;padding-bottom:1.6rem;border-bottom:1px solid var(--linea)}
+.punto:last-child{border:0;padding:0}
+.punto b{font-size:2.2rem;line-height:1;color:var(--amarillo-2);font-weight:800;min-width:2.6rem}
+.punto h3{color:var(--verde);font-size:1.08rem;margin-bottom:.25rem}
+.punto p{color:var(--gris);font-size:.95rem}
+
+/* faq */
+.faq{background:var(--verde);color:#fff}
+.faq .cab h2{color:#fff}.faq .cab p{color:#bcd0cd}.faq .cab .etiqueta{color:var(--amarillo)}
+.faq .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.faq .cab{margin:0}
+details{border-bottom:1px solid rgba(255,255,255,.2)}
+details:first-child{border-top:1px solid rgba(255,255,255,.2)}
+summary{list-style:none;cursor:pointer;padding:1.4rem 0;font-weight:700;font-size:1.08rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--amarillo);color:var(--verde);display:grid;place-items:center;font-size:1.3rem;font-weight:700;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 3rem 1.5rem 0;color:#cfe0de}
+
+/* contacto */
+.contacto .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+.contacto .cab{margin-bottom:2rem}
+.vias{display:grid;gap:1rem;list-style:none}
+.vias li{display:flex;gap:1rem;align-items:center;font-weight:600;color:var(--verde)}
+.vias small{display:block;font-weight:400;color:var(--gris);font-size:.85rem}
+.vias a{text-decoration:none}.vias a:hover{text-decoration:underline}
+form{background:var(--papel);border:1px solid var(--linea);border-radius:20px;padding:2.2rem;display:grid;gap:1.1rem}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+label{display:grid;gap:.4rem;font-weight:600;font-size:.85rem;color:var(--verde)}
+input,select,textarea{font:inherit;font-weight:500;font-size:1rem;padding:.9rem 1rem;border:1.5px solid #c5cbc0;border-radius:10px;background:#fff;color:var(--tinta);width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--amarillo);border-color:var(--verde)}
+.check{display:flex;gap:.7rem;align-items:center;font-weight:600}
+.check input{width:20px;height:20px;accent-color:var(--verde)}
+.msg{font-size:.92rem;font-weight:600;color:var(--verde-3);min-height:1.2em}
+.msg.err{color:#a3261a}
+
+/* footer */
+footer{background:#021f1f;color:#bcd0cd;padding:3.5rem 0 2rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:3rem}
+footer img{height:48px;width:auto;margin-bottom:1rem}
+footer h4{color:var(--amarillo);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.9rem}
+footer ul{list-style:none;display:grid;gap:.5rem;font-size:.92rem}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+.legal{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.14);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:1.2rem;bottom:1.2rem;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 25px -8px rgba(0,0,0,.5);transition:transform .2s}
+.wa:hover{transform:scale(1.08)}.wa svg{width:32px;height:32px}
+
+/* botón cuadrado de emergencias en el menú */
+header.top nav.menu{align-self:stretch}
+.sos-cuadro{align-self:flex-start;width:164px;height:150px;background:var(--amarillo);color:var(--verde)!important;display:flex;flex-direction:column;justify-content:space-between;padding:1.1rem;text-decoration:none;position:relative;z-index:2;box-shadow:0 18px 30px -16px rgba(0,0,0,.5);transition:background .2s,transform .2s}
+.sos-cuadro:hover{background:#f6f3a8;transform:translateY(2px)}
+.sos-cuadro svg{width:26px;height:26px}
+.sos-t small{display:block;font-size:.8rem;font-weight:600;line-height:1.2;margin-bottom:.35rem;letter-spacing:0;text-transform:none}
+.sos-t strong{display:flex;align-items:center;gap:.4rem;font-family:'Lato',sans-serif;font-size:1rem;font-weight:900;line-height:1.05;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}
+@media (max-width:1100px) and (min-width:721px){nav.menu{gap:1rem}nav.menu a{font-size:.8rem}.sos-cuadro{width:136px;height:124px;padding:.9rem}.sos-cuadro svg{width:22px;height:22px}.sos-t small{font-size:.7rem;margin-bottom:.25rem}.sos-t strong{font-size:.85rem}}
+@media (max-width:720px){
+  header.top nav.menu a.sos-cuadro{width:100%;height:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:1rem;padding:1rem 1.2rem;margin-top:1rem;border-bottom:0;box-shadow:none}
+  .sos-cuadro svg{width:26px;height:26px}
+}
+/* hero: carrusel de fotos con fade */
+.hero .wrap{grid-template-columns:1.1fr .9fr}
+.hero-visual{position:relative;justify-self:center;width:min(100%,460px)}
+.slides{position:relative;aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.6)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+@media (max-width:720px){.hero-visual{width:100%}}
+/* escritorio: 50% del ancho y 100% del alto del hero */
+@media (min-width:981px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero .wrap>div:first-child{max-width:calc(50vw - max(1.25rem,(100vw - 1160px)/2) - 3rem)}
+  .hero-visual{position:absolute;top:0;right:0;bottom:0;width:50%;justify-self:auto}
+  .slides{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;box-shadow:none}
+}
+/* tipografía de encabezados: Lato */
+.hero h1,.cab h2,.emergencia h2,.hero-card h2,.cat h3,.srv h3,.adm h3,.proy h3,.punto h3,.punto b,.proy .num,.emergencia .caja strong,summary{font-family:'Lato','Source Sans 3',sans-serif}
+.hero h1{font-size:clamp(2.3rem,5.2vw,4rem);font-weight:900;line-height:1.1;letter-spacing:-.015em}
+.cab h2{font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:900;line-height:1.12;letter-spacing:-.01em}
+.emergencia h2{font-size:clamp(1.9rem,3.8vw,2.8rem);font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.lista-srv .srv h3{font-size:1.15rem;font-weight:700;line-height:1.2}
+.adm h3,.proy h3,.punto h3{font-size:1.12rem;font-weight:700;line-height:1.25}
+summary{font-size:1.1rem;font-weight:700}
+.emergencia .caja strong{font-size:1.45rem;font-weight:700}
+/* aparición */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:980px){
+  .hero .wrap,.emergencia .wrap,.porque .wrap,.faq .wrap,.contacto .wrap{grid-template-columns:1fr;gap:2.5rem}
+  .hero .wrap{padding:4.5rem 0 4rem}
+  .confianza .wrap{grid-template-columns:1fr 1fr}
+  .conf:nth-child(3){border-left:0;padding-left:0}
+  .conf:nth-child(n+3){border-top:1px solid var(--linea)}
+  .cat,.cat.ancha{grid-column:span 3}
+  section{padding:4.5rem 0}
+  footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
+}
+@media (max-width:720px){
+  .burger{display:block}
+  nav.menu{position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.2rem;border-bottom:1px solid var(--linea);display:none}
+  nav.menu.open{display:flex}
+  nav.menu a{padding:.95rem 0;border-bottom:1px solid var(--linea)}
+  nav.menu a.btn{margin-top:1rem;justify-content:center;border:0}
+  nav.menu a:not(.btn)::after{display:none}
+  .cats,.grid-p{grid-template-columns:1fr}
+  .cat,.cat.ancha{grid-column:auto}
+  .proy{grid-template-columns:90px 1fr}.proy .num{font-size:2.2rem}
+  .fila{grid-template-columns:1fr}
+  .confianza .wrap{grid-template-columns:1fr}
+  .conf{border-left:0!important;padding-left:0!important;border-top:1px solid var(--linea)}.conf:first-child{border-top:0}
+  details p{padding-right:0}
+  footer .wrap{grid-template-columns:1fr}
+  form{padding:1.4rem}
+}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="BDG Ingeniería, inicio"><img src="assets/logo-horizontal.png" alt="BDG Ingeniería" width="132" height="44"></a>
+    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#administradores">Administradores</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#contacto">Contacto</a>
+      <a class="sos-cuadro" data-emerg data-wa-emerg href="#contacto" aria-label="WhatsApp emergencias"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 12 23.8h0A11.8 11.8 0 0 0 20.5 3.5zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.4-7.3c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2 .8 2.8.9 3.8.7a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg><span class="sos-t"><small>¿Tienes fugas o inundaciones?</small><strong>Emergencias</strong></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="etiqueta">Para administradores de condominios</span>
+      <h1>Mantención técnica que <em>da tranquilidad</em> a tu comunidad.</h1>
+      <p class="lead">Bombas, redes de agua, piscinas, electricidad y emergencias, con conocimiento técnico, materiales de alta calidad y dominio de la ley de copropiedad. También atendemos hogares y propietarios individuales.</p>
+      <div class="acciones">
+        <a class="btn btn-amarillo" href="#contacto">Solicitar cotización
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-sos-grande" data-emerg data-wa-emerg href="#contacto"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 12 23.8h0A11.8 11.8 0 0 0 20.5 3.5zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.4-7.3c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2 .8 2.8.9 3.8.7a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>Emergencia WhatsApp</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+    <div class="slides" id="slides">
+      <picture class="slide active" style="--pos:50% 60%">
+        <source srcset="assets/piscina.webp" type="image/webp">
+        <img src="assets/piscina.jpg" alt="Piscina de un condominio entre edificios de departamentos" width="1200" height="900" fetchpriority="high">
+      </picture>
+      <picture class="slide" style="--pos:50% 35%">
+        <source srcset="assets/edificios.webp" type="image/webp">
+        <img src="assets/edificios.jpg" alt="Edificios de un condominio con balcones y áreas verdes" width="900" height="1125">
+      </picture>
+      <picture class="slide" style="--pos:50% 50%">
+        <source srcset="assets/bombas.webp" type="image/webp">
+        <img src="assets/bombas.jpg" alt="Bomba, filtro y cañerías de una piscina de condominio" width="1200" height="900">
+      </picture>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANZA -->
+<div class="confianza" aria-label="Resumen">
+  <div class="wrap">
+    <div class="conf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><div><strong>Atención de emergencias</strong><span>Inundaciones y fallas críticas.</span></div></div>
+    <div class="conf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><strong>Garantía mínima de 3 meses</strong><span>En todos nuestros trabajos.</span></div></div>
+    <div class="conf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6.5 7 .8-5.2 4.7 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></span><div><strong>Materiales de ultra calidad</strong><span>Trabajos que duran.</span></div></div>
+    <div class="conf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></span><div><strong>Experto en copropiedad</strong><span>Conocemos la ley y a los administradores.</span></div></div>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="etiqueta">Servicios</span>
+      <h2>Una sola empresa para todo lo técnico de tu propiedad</h2>
+      <p>Agua, electricidad, mecánica, piscinas y energía. Resolvemos la mantención diaria, la emergencia y la asesoría técnica.</p>
+    </div>
+    <div class="lista-srv">
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4H8zM5 21V10l7-3 7 3v11M9 21v-5h6v5"/></svg></span><h3>Gasfitería integral</h3></div>
+        <p class="srv-d">Soluciones de gasfitería para hogares y comunidades.</p>
+        <ul class="srv-l"><li>Instalación, reparación y mantención</li></ul>
+        <a class="srv-a" data-serv="Gasfitería integral" href="#contacto" aria-label="Cotizar Gasfitería integral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="11" rx="1"/><path d="M7 9V5h10v4M8 14h2M14 14h2"/></svg></span><h3>Mantenimiento industrial</h3></div>
+        <p class="srv-d">Continuidad para las salas de máquinas de tu comunidad: bombas, tableros, calderas y variadores.</p>
+        <ul class="srv-l"><li>Mantención eléctrica y mecánica de bombas, tableros e hidropack</li><li>Mantención de calderas</li><li>Automatización: variadores de frecuencia y cumplimiento de normativa</li></ul>
+        <a class="srv-a" data-serv="Mantenimiento industrial" href="#contacto" aria-label="Cotizar Mantenimiento industrial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6"/></svg></span><h3>Peritajes, consultoría y presupuestos</h3></div>
+        <p class="srv-d">Información técnica clara para decidir con respaldo.</p>
+        <ul class="srv-l"><li>Informes técnicos y planes de mantenimiento</li><li>Evaluación y verificación de presupuestos y cómputos</li></ul>
+        <a class="srv-a" data-serv="Peritajes, consultoría y presupuestos" href="#contacto" aria-label="Cotizar Peritajes, consultoría y presupuestos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><h3>Hidráulica y sanitaria</h3></div>
+        <p class="srv-d">Instalación, reparación y detección de fallas en las redes de agua y alcantarillado.</p>
+        <ul class="srv-l"><li>Arranques de agua y redes de agua y alcantarillado</li><li>Instalación de salas de baño y cambio de grifería</li><li>Destapes e inspección con cámara endoscópica</li><li>Detección de fugas</li><li>Limpieza y sanitización de pozos de agua potable</li></ul>
+        <a class="srv-a" data-serv="Hidráulica y sanitaria" href="#contacto" aria-label="Cotizar Hidráulica y sanitaria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Ingeniería eléctrica</h3></div>
+        <p class="srv-d">Tableros y redes eléctricas seguras, en orden y certificadas.</p>
+        <ul class="srv-l"><li>Mantención de tableros y redes</li><li>Cambio de componentes</li><li>Certificación</li></ul>
+        <a class="srv-a" data-serv="Ingeniería eléctrica" href="#contacto" aria-label="Cotizar Ingeniería eléctrica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><h3>Ingeniería mecánica</h3></div>
+        <p class="srv-d">Equipos funcionando, con mantenimiento preventivo y correctivo.</p>
+        <ul class="srv-l"><li>Mantenimiento preventivo y correctivo</li><li>Lubricación</li><li>Cambio de componentes</li></ul>
+        <a class="srv-a" data-serv="Ingeniería mecánica" href="#contacto" aria-label="Cotizar Ingeniería mecánica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 21c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M8 13V5a2 2 0 0 1 4 0M14 13V5a2 2 0 0 1 4 0"/></svg></span><h3>Mantenimiento de piscinas</h3></div>
+        <p class="srv-d">Piscinas listas para usar, con equipos en buen estado y agua recuperada.</p>
+        <ul class="srv-l"><li>Cambio de bomba, skimmer y filtro de cuarzo</li><li>Mantención y recuperación de agua</li></ul>
+        <a class="srv-a" data-serv="Mantenimiento de piscinas" href="#contacto" aria-label="Cotizar Mantenimiento de piscinas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+      <article class="srv rv">
+        <div class="srv-t"><span class="ico-c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><h3>Energía solar</h3></div>
+        <p class="srv-d">Energía solar, desde la instalación hasta el trámite ante la SEC.</p>
+        <ul class="srv-l"><li>Instalación desde cero</li><li>Mantenimiento</li><li>Trámite en la SEC</li></ul>
+        <a class="srv-a" data-serv="Energía solar" href="#contacto" aria-label="Cotizar Energía solar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ADMINISTRADORES -->
+<section class="admins" id="administradores">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="etiqueta">Para administradores</span>
+      <h2>Un proveedor técnico confiable para la comunidad que administras</h2>
+      <p>Entendemos que respondes ante un comité y ante los copropietarios. Trabajamos para que tengas respaldo técnico, presupuestos claros y menos sorpresas.</p>
+    </div>
+    <div class="grid-a">
+      <div class="adm rv"><h3>Respaldo para tu comité</h3><p>Informes técnicos y peritajes que sustentan las decisiones de la comunidad.</p></div>
+      <div class="adm rv"><h3>Presupuestos verificados</h3><p>Evaluamos y verificamos presupuestos y cómputos de otros proveedores.</p></div>
+      <div class="adm rv"><h3>Planes de mantenimiento</h3><p>Mantención preventiva de bombas, hidropack, tableros, calderas y piscinas.</p></div>
+      <div class="adm rv"><h3>Cumplimiento normativo</h3><p>Certificación eléctrica, automatización conforme a normativa y trabajo dentro de la ley de copropiedad.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCIAS -->
+<section class="emergencia" id="emergencias">
+  <div class="wrap">
+    <div class="rv">
+      <span class="etiqueta">Emergencias</span>
+      <h2>¿Inundación o falla de bombas? Actuamos de inmediato.</h2>
+      <p>Cada minuto con agua acumulada aumenta el daño. Extraemos el agua con bombas, controlamos la causa y dejamos la instalación segura.</p>
+      <ul class="lista">
+        <li>Extracción de agua con bombas</li>
+        <li>Detección y reparación de fugas</li>
+        <li>Fallas en salas de bombas y redes de aguas servidas</li>
+      </ul>
+    </div>
+    <div class="caja rv">
+      <strong>Cuéntanos qué pasó</strong>
+      <p>Escríbenos por WhatsApp con una foto del problema y tu dirección.</p>
+      <a class="btn btn-amarillo" data-emerg href="#contacto">Cotizar emergencia</a>
+      <p style="margin:1rem 0 0;font-size:.85rem">o <a data-wa href="#contacto" style="color:var(--amarillo);font-weight:700">escríbenos por WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="proyectos" id="proyectos">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="etiqueta">Proyectos destacados</span>
+      <h2>Trabajos reales en comunidades de la región</h2>
+      <p>Algunos de los proyectos que hemos resuelto para condominios y propiedades.</p>
+    </div>
+    <div class="grid-p">
+      <article class="proy rv"><div class="num"><span>01</span></div><div class="txt"><small>Mantención · Gran Océano</small><h3>Piscinas de condominio</h3><p>Mantención de 5 piscinas: 4 normales y 1 temperada.</p></div></article>
+      <article class="proy rv"><div class="num"><span>02</span></div><div class="txt"><small>Modernización · Placilla</small><h3>Sala de bombas con variador de frecuencia</h3><p>Restauración y modernización completa de la sala de bombas.</p></div></article>
+      <article class="proy rv"><div class="num"><span>03</span></div><div class="txt"><small>Reparación · Viña del Mar</small><h3>Cambio de vertical de aguas servidas</h3><p>Reemplazo de la red vertical de aguas servidas de la edificación.</p></div></article>
+      <article class="proy rv"><div class="num"><span>04</span></div><div class="txt"><small>Emergencia</small><h3>Inundaciones en propiedades</h3><p>Atención inmediata y extracción de agua para limitar los daños.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section class="porque" id="nosotros">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="etiqueta">Nosotros</span>
+      <h2>Empresa formal, con conocimiento técnico y trato cercano</h2>
+      <p>BDG Ingeniería nace para dar un servicio integral a hogares y comunidades: ayudar en la casa, mejorar la calidad de vida y mantener lo técnico funcionando. Nuestro fundador además se formó como administrador de condominios, por eso entendemos lo que necesitan las comunidades.</p>
+    </div>
+    <div class="puntos">
+      <div class="punto rv"><b>01</b><div><h3>Conocimiento técnico y práctico</h3><p>Resolvemos con criterio de ingeniería y experiencia en terreno.</p></div></div>
+      <div class="punto rv"><b>02</b><div><h3>Ley de copropiedad</h3><p>Trabajamos con administradores y comités dentro del marco legal.</p></div></div>
+      <div class="punto rv"><b>03</b><div><h3>Materiales de alta calidad</h3><p>Usamos materiales de ultra calidad para que el trabajo dure.</p></div></div>
+      <div class="punto rv"><b>04</b><div><h3>Garantía por escrito</h3><p>Mínimo 3 meses de garantía en nuestros trabajos.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="preguntas">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="etiqueta">Preguntas frecuentes</span>
+      <h2>Lo que más nos preguntan</h2>
+      <p>¿Tienes otra duda? Escríbenos y te respondemos.</p>
+    </div>
+    <div class="rv">
+      <details><summary>¿Tienen garantía?</summary><p>Sí. Todos nuestros trabajos tienen una garantía mínima de 3 meses.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>El valor depende del trabajo. Cuéntanos qué necesitas y te enviamos una cotización clara, antes de comenzar.</p></details>
+      <details><summary>¿Qué materiales usan?</summary><p>Materiales de ultra calidad. Preferimos que el trabajo se haga una vez y bien.</p></details>
+      <details><summary>¿Atienden emergencias?</summary><p>Sí, atendemos emergencias como inundaciones, con extracción de agua mediante bombas. Escríbenos por WhatsApp.</p></details>
+      <details><summary>¿Trabajan con condominios y administradores?</summary><p>Sí. Tenemos experiencia con condominios, administradores, corredoras de propiedades, colegios y constructoras, y conocemos la ley de copropiedad.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contacto" id="contacto">
+  <div class="wrap">
+    <div>
+      <div class="cab rv">
+        <span class="etiqueta">Contacto</span>
+        <h2>Cuéntanos qué necesitas</h2>
+        <p>Completa el formulario o escríbenos directo. Te respondemos con una cotización.</p>
+      </div>
+      <ul class="vias rv">
+        <li id="via-wa" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-13.4 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z"/></svg></span><div><a data-wa href="#contacto">WhatsApp</a><small id="wa-txt"></small></div></li>
+        <li id="via-tel" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><a id="tel" href="#">Teléfono</a><small id="tel-txt"></small></div></li>
+        <li id="via-mail" hidden><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div><a id="mail" href="#">Correo</a><small id="mail-txt"></small></div></li>
+        <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div>Región de Valparaíso<small id="zona">Viña del Mar, Placilla y alrededores</small></div></li>
+      </ul>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div class="fila">
+        <label>Nombre<input name="nombre" autocomplete="name" required></label>
+        <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="fila">
+        <label>Correo (opcional)<input name="correo" type="email" autocomplete="email"></label>
+        <label>Servicio
+          <select name="servicio">
+            <option>Hidráulica y sanitaria</option><option>Ingeniería eléctrica</option><option>Ingeniería mecánica</option>
+            <option>Mantenimiento industrial</option><option>Piscinas</option><option>Energía solar</option>
+            <option>Gasfitería</option><option>Peritaje o consultoría</option><option>Otro</option>
+          </select></label>
+      </div>
+      <label>Cuéntanos qué necesitas<textarea name="detalle" required placeholder="Describe el problema o el trabajo, y dónde es."></textarea></label>
+      <label>Soy
+        <select name="rol"><option>Administrador/a de condominio</option><option>Comité o copropietario</option><option>Propietario/a de vivienda</option><option>Corredora, colegio u otra institución</option><option>Constructora o arquitecto</option></select></label>
+      <label class="check"><input type="checkbox" name="urgente" id="urgente"> Es una emergencia</label>
+      <label id="tipo-wrap" hidden>¿Qué está pasando?
+        <select name="tipo" id="tipo"><option>Fuga de agua</option><option>Inundación</option><option>Falla de sala de bombas</option><option>Aguas servidas / alcantarillado</option><option>Falla eléctrica</option><option>Otro problema de mantención importante</option></select></label>
+      <button class="btn btn-verde" type="submit">Enviar solicitud</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="assets/logo-horizontal-claro.png" alt="BDG Ingeniería" width="145" height="48"><p>Servicios integrales para el hogar y las comunidades.</p></div>
+    <div><h4>Secciones</h4><ul><li><a href="#servicios">Servicios</a></li><li><a href="#proyectos">Proyectos</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#preguntas">Preguntas</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="#contacto">Solicitar cotización</a></li><li><a href="#emergencias">Emergencias</a></li><li id="f-mail" hidden></li><li id="f-tel" hidden></li></ul></div>
+  </div>
+  <div class="wrap legal"><span>© <span id="y"></span> BDG Ingeniería. Todos los derechos reservados.</span><span>Región de Valparaíso, Chile</span></div>
+</footer>
+
+<a class="wa" data-wa href="#contacto" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 12 23.8h0A11.8 11.8 0 0 0 20.5 3.5zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.8 9.8 0 1 1 12 21.8zm5.4-7.3c-.3-.1-1.7-.8-2-.9s-.5-.1-.7.1-.8.9-.9 1.1-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 4.9c2 .8 2.8.9 3.8.7a3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+/* ===== DATOS DE CONTACTO — completar cuando el cliente los entregue ===== */
+const CONTACTO = {
+  whatsapp: "",   // solo números con código de país, ej: "56912345678"
+  telefono: "",   // ej: "+56 9 1234 5678"
+  correo:   ""    // ej: "contacto@dominio.cl"
+};
+/* ======================================================================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+$('#y').textContent = new Date().getFullYear();
+
+// menú móvil
+const burger = $('.burger'), menu = $('#menu');
+burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+menu.addEventListener('click', e => { if (e.target.closest('a')) { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+// enlaces de contacto (solo se muestran los datos que existan)
+const waLink = t => `https://wa.me/${CONTACTO.whatsapp}?text=${encodeURIComponent(t)}`;
+if (CONTACTO.whatsapp) {
+  $$('[data-wa]').forEach(a => { a.href = waLink('Hola, quisiera cotizar un servicio con BDG Ingeniería.'); a.target = '_blank'; a.rel = 'noopener'; });
+  $$('[data-wa-emerg]').forEach(a => { a.href = waLink('🚨 EMERGENCIA. Necesito una cotización urgente (fuga u otro problema de mantención importante). Dirección y detalle:'); a.target = '_blank'; a.rel = 'noopener'; });
+  $('#via-wa').hidden = false; $('#wa-txt').textContent = 'Respuesta directa';
+}
+if (CONTACTO.telefono) { const a = $('#tel'); a.textContent = CONTACTO.telefono; a.href = 'tel:' + CONTACTO.telefono.replace(/[^+\d]/g, ''); $('#via-tel').hidden = false; $('#tel-txt').textContent = 'Llámanos';
+  $('#f-tel').hidden = false; $('#f-tel').innerHTML = `<a href="${a.href}">${CONTACTO.telefono}</a>`; }
+if (CONTACTO.correo) { const a = $('#mail'); a.textContent = CONTACTO.correo; a.href = 'mailto:' + CONTACTO.correo; $('#via-mail').hidden = false; $('#mail-txt').textContent = 'Escríbenos';
+  $('#f-mail').hidden = false; $('#f-mail').innerHTML = `<a href="${a.href}">${CONTACTO.correo}</a>`; }
+
+// formulario → WhatsApp o correo (hasta tener un servicio de envío)
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, d = Object.fromEntries(new FormData(f)), msg = $('#msg');
+  msg.className = 'msg';
+  if (!d.nombre.trim() || !d.telefono.trim() || !d.detalle.trim()) { msg.classList.add('err'); msg.textContent = 'Completa nombre, teléfono y la descripción.'; return; }
+  const texto = `${f.urgente.checked ? '🚨 EMERGENCIA: ' + d.tipo + '\n' : ''}Nombre: ${d.nombre}\nSoy: ${d.rol}\nTeléfono: ${d.telefono}\n${d.correo ? 'Correo: ' + d.correo + '\n' : ''}Servicio: ${d.servicio}\n\n${d.detalle}`;
+  if (CONTACTO.whatsapp) { window.open(waLink(texto), '_blank', 'noopener'); msg.textContent = 'Se abrió WhatsApp con tu solicitud. ¡Gracias!'; f.reset(); }
+  else if (CONTACTO.correo) { location.href = `mailto:${CONTACTO.correo}?subject=${encodeURIComponent('Cotización: ' + d.servicio)}&body=${encodeURIComponent(texto)}`; msg.textContent = 'Se abrió tu correo con la solicitud.'; }
+  else { msg.classList.add('err'); msg.textContent = 'El envío aún no está configurado (faltan los datos de contacto).'; }
+});
+
+// emergencia: marca el formulario como urgente y lleva al usuario a él
+const urg = $('#urgente'), tipoWrap = $('#tipo-wrap');
+const syncUrg = () => { tipoWrap.hidden = !urg.checked; $('#form button[type=submit]').textContent = urg.checked ? 'Enviar emergencia' : 'Enviar solicitud'; };
+urg.addEventListener('change', syncUrg);
+$$('[data-emerg]').forEach(a => a.addEventListener('click', () => {
+  urg.checked = true; syncUrg();
+  setTimeout(() => $('#tipo').focus({ preventScroll: true }), 400);
+}));
+
+// flecha de cada servicio: preselecciona el servicio en el formulario
+const mapa = {'Mantenimiento de piscinas':'Piscinas','Gasfitería integral':'Gasfitería','Peritajes, consultoría y presupuestos':'Peritaje o consultoría'};
+$$('[data-serv]').forEach(a => a.addEventListener('click', () => { $('select[name=servicio]').value = mapa[a.dataset.serv] || a.dataset.serv; }));
+
+// carrusel del hero (fade automático)
+(() => {
+  const sl = $$('#slides .slide');
+  if (sl.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0, t;
+  const next = () => { sl[i].classList.remove('active'); i = (i + 1) % sl.length; sl[i].classList.add('active'); };
+  const start = () => { clearInterval(t); t = setInterval(next, 5500); };
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(t) : start());
+  start();
+})();
+
+// aparición al hacer scroll
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+$$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
+</script>
+</body>
+</html>
